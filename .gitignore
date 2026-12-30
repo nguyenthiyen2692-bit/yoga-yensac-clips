@@ -1,0 +1,27 @@
+# Lock & OS metadata
+*.lock
+.DS_Store
+
+# Secrets & environment
+.env
+.env.*
+*.pem
+*.key
+secrets/
+private/
+
+# Student PII & sensitive health records (PDPL 91/2025/QH15)
+*.csv
+*.xlsx
+*.xls
+*.pdf
+students/
+ho-so-co-the/
+
+# Python artifacts
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Non-PII brand design deliverables (print proofs, brand books, technical drawings)
+!docs/drafts/brand-options-261224/**/*.pdf

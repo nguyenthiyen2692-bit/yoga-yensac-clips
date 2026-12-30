@@ -1,0 +1,227 @@
+{
+  "k_01.png": {
+    "t": 0,
+    "fits": [],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_02.png": {
+    "t": 1,
+    "fits": [
+      {
+        "text": "Màn hình",
+        "l": 108,
+        "r": 566,
+        "t": 1293,
+        "b": 1446
+      },
+      {
+        "text": "quá thấp?",
+        "l": 108,
+        "r": 604,
+        "t": 1431,
+        "b": 1588
+      }
+    ],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_03.png": {
+    "t": 1.6,
+    "fits": [
+      {
+        "text": "Màn hình",
+        "l": 108,
+        "r": 566,
+        "t": 1293,
+        "b": 1446
+      },
+      {
+        "text": "quá thấp?",
+        "l": 108,
+        "r": 604,
+        "t": 1431,
+        "b": 1584
+      }
+    ],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_04.png": {
+    "t": 2.4,
+    "fits": [
+      {
+        "text": "Màn hình",
+        "l": 108,
+        "r": 566,
+        "t": 1293,
+        "b": 1446
+      },
+      {
+        "text": "quá thấp?",
+        "l": 108,
+        "r": 604,
+        "t": 1431,
+        "b": 1584
+      }
+    ],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_05.png": {
+    "t": 3.4,
+    "fits": [
+      {
+        "text": "Màn hình",
+        "l": 108,
+        "r": 566,
+        "t": 1293,
+        "b": 1446
+      },
+      {
+        "text": "quá thấp?",
+        "l": 108,
+        "r": 604,
+        "t": 1431,
+        "b": 1584
+      }
+    ],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_06.png": {
+    "t": 3.74,
+    "fits": [
+      {
+        "text": "Màn hình",
+        "l": 108,
+        "r": 566,
+        "t": 1292,
+        "b": 1446
+      },
+      {
+        "text": "quá thấp?",
+        "l": 108,
+        "r": 604,
+        "t": 1430,
+        "b": 1584
+      }
+    ],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_07.png": {
+    "t": 4.9,
+    "fits": [
+      {
+        "text": "88°",
+        "l": 108,
+        "r": 452,
+        "t": 243,
+        "b": 512
+      }
+    ],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_08.png": {
+    "t": 6.2,
+    "fits": [
+      {
+        "text": "88°",
+        "l": 108,
+        "r": 452,
+        "t": 243,
+        "b": 512
+      },
+      {
+        "text": "Tăng tải gáy.",
+        "l": 108,
+        "r": 659,
+        "t": 1399,
+        "b": 1537
+      }
+    ],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_09.png": {
+    "t": 7.68,
+    "fits": [
+      {
+        "text": "88°",
+        "l": 108,
+        "r": 452,
+        "t": 243,
+        "b": 512
+      },
+      {
+        "text": "Tăng tải gáy.",
+        "l": 108,
+        "r": 659,
+        "t": 1399,
+        "b": 1537
+      }
+    ],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_10.png": {
+    "t": 8.3,
+    "fits": [
+      {
+        "text": "Nâng tầm mắt.",
+        "l": 108,
+        "r": 844,
+        "t": 1387,
+        "b": 1550
+      }
+    ],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_11.png": {
+    "t": 9.7,
+    "fits": [
+      {
+        "text": "Thu nhẹ cằm.",
+        "l": 108,
+        "r": 788,
+        "t": 1387,
+        "b": 1544
+      }
+    ],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_12.png": {
+    "t": 11.1,
+    "fits": [
+      {
+        "text": "Vai thả mềm.",
+        "l": 108,
+        "r": 754,
+        "t": 1387,
+        "b": 1543
+      }
+    ],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_13.png": {
+    "t": 11.62,
+    "fits": [
+      {
+        "text": "Vai thả mềm.",
+        "l": 108,
+        "r": 754,
+        "t": 1387,
+        "b": 1543
+      }
+    ],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_14.png": {
+    "t": 12.8,
+    "fits": [],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_15.png": {
+    "t": 14.3,
+    "fits": [],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  },
+  "k_16.png": {
+    "t": 14.98,
+    "fits": [],
+    "font": "-apple-system, \"system-ui\", \"SF Pro Display\", Inter, sans-serif"
+  }
+}

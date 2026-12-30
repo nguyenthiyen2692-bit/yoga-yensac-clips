@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="assets/brand/seal.svg" />
+  <title>YênSắc — CVG-03: Màn hình thấp &amp; Cúi cổ (15s)</title>
+  <link rel="stylesheet" href="yoga-cvg03.css" />
+</head>
+<body>
+  <main id="video-stage" aria-label="Video Yoga Đúng Biên Độ - CVG-03">
+    <canvas id="bg-canvas" width="1080" height="1920"></canvas>
+    <div id="photo-scrim"></div>
+
+    <!-- BEAT 2: FRAMELESS QUAT GIAY FLEXION GRAPHIC ON WARM PAPER -->
+    <div id="fan-layer" aria-label="Biểu đồ góc cúi cổ theo hình quạt giấy">
+      <svg id="fan-svg" viewBox="0 0 1080 1920">
+        <!-- Vertical neutral 0-deg reference axis & outer dashed range arc -->
+        <g stroke="#1c232b" stroke-opacity="0.18" fill="none">
+          <line x1="284" y1="1188" x2="284" y2="570" stroke-width="2" stroke-dasharray="10 10" stroke-opacity="0.34" />
+          <path d="M 284 628 A 560 560 0 0 1 810 997" stroke-width="1.75" stroke-dasharray="8 10" />
+        </g>
+
+        <!-- Bare axis tick label (no pill wrapper) -->
+        <text x="284" y="544" text-anchor="middle" fill="#5a5f63" font-size="28" font-weight="500">0°</text>
+
+        <!-- Articulated Quat Giay ribs -->
+        <g id="fan-blades-group"></g>
+
+        <!-- Active spine beam + ink pivot + ONE crimson wood peg (kep do) -->
+        <g id="fan-axis-group">
+          <line id="spine-active-line" x1="284" y1="1188" x2="284" y2="628" stroke="#1c232b" stroke-width="4.5" stroke-linecap="round" />
+          <circle id="spine-head-dot" cx="284" cy="628" r="14" fill="#fbf8f2" stroke="#1c232b" stroke-width="4" />
+          <g id="crimson-peg" transform="translate(284, 594)">
+            <rect x="-15" y="-26" width="30" height="52" rx="7" fill="#c8402b" stroke="#fbf8f2" stroke-width="2.5" />
+            <line x1="-6" y1="-10" x2="6" y2="-10" stroke="#fbf8f2" stroke-width="2" stroke-linecap="round" />
+          </g>
+        </g>
+
+        <!-- Pure ink pivot rivet per brand.json one-red rule -->
+        <circle cx="284" cy="1188" r="24" fill="#fbf8f2" stroke="#1c232b" stroke-width="4.5" />
+        <circle cx="284" cy="1188" r="9" fill="#1c232b" />
+      </svg>
+    </div>
+
+    <!-- KINETIC TYPOGRAPHY STAGE -->
+    <div id="front-type"></div>
+
+    <!-- BEAT 4: BARE END CARD -->
+    <section id="end-layer" aria-label="Yoga Đúng Biên Độ và khuyến cáo an toàn">
+      <img class="end-symbol" id="end-symbol-img" src="assets/brand/symbol.svg" alt="Biểu tượng Quạt Giấy Yoga Đúng Biên Độ" width="360" height="209" />
+      <h1 class="end-title" id="end-title">Yoga Đúng Biên Độ</h1>
+      <p class="end-subtitle" id="end-subtitle">Thảm Tập An Tâm · YênSắc</p>
+      <div class="end-rule" id="end-rule"></div>
+      <p class="end-safety" id="end-safety">Đau dữ dội, tê tay chân hoặc chóng mặt — nên đi khám.</p>
+      <p class="end-ai-note" id="end-ai-note">Minh họa AI · Không thay thế tư vấn y khoa.</p>
+    </section>
+
+    <div id="opener-veil"></div>
+    <div id="fade-veil"></div>
+  </main>
+
+  <script type="module" src="yoga-cvg03-engine.js"></script>
+</body>
+</html>

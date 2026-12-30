@@ -1,0 +1,70 @@
+# Nguồn chân lý duy nhất cho danh sách cấm & quy tắc kiểm duyệt (scripts/lint-copy.py).
+# Parser: Python 3 stdlib (subset YAML: section:, danh sách "- \"...\"", map "key: \"...\"").
+# Quy tắc: CHỈ lưu chuỗi từ cấm thực tế tại đây và trong docs/archive/ — KHÔNG sao chép lặp lại trong tài liệu vận hành đang hoạt động.
+
+banned_terms:
+  - "chữa lành"
+  - "tỉnh thức"
+  - "năng lượng vũ trụ"
+  - "đốt mỡ"
+  - "ép dẻo"
+  - "độ body"
+  - "vã mồ hôi mới phê"
+  - "tư thế chuẩn"
+  - "bí quyết vàng"
+  - "thần kỳ"
+  - "No Pain, No Gain"
+  - "vạn bệnh tiêu trừ"
+  - "thuốc sống"
+  - "thải độc"
+  - "trị dứt điểm"
+  - "khỏi 100%"
+  - "sau 3 buổi"
+  - "sau 5 buổi"
+  - "sau 7 ngày"
+  - "sau 21 ngày"
+  - "giảm 5kg"
+  - "ngăn ung thư"
+  - "ngăn ngừa ung thư"
+  - "chống ung thư"
+  - "thanh lọc máu"
+  - "kích hoạt tuyến ức"
+
+internal_paths:
+  - "/cursor/stores/"
+  - "/Users/"
+  - "C:\\Users\\"
+  - "internal/media/"
+  - "internal/youtube-"
+
+foreign_emergency_numbers:
+  - "999 / A&E"
+  - "gọi 999"
+  - "gọi 911"
+
+chat_typo_patterns:
+  - "\\bko\\b"
+  - "\\bdc\\b"
+  - "\\bmăc\\b"
+  - "tự dộng"
+  - "thoái mái"
+  - "gắn sức"
+  - "\\bgiố\\b"
+
+pii_patterns:
+  vn_phone: "(?<!\\d)(?:\\+84|0)(?:3|5|7|8|9)\\d{8}(?!\\d)"
+  email: "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}\\b"
+
+email_allowlist_domains:
+  - "example.com"
+  - "users.noreply.github.com"
+
+ignored_dirs:
+  - "rules"
+  - "_evidence"
+  - "_actions"
+  - "_templates"
+  - "claims"
+  - "sources"
+  - ".git"
+  - "__pycache__"

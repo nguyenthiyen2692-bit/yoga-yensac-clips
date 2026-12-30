@@ -1,0 +1,56 @@
+{
+  "film": "Yoga Đúng Biên Độ — CVG-03: B1+ Cúi cổ xem điện thoại (15s sample)",
+  "duration_s": 15.0,
+  "aspect": "9:16",
+  "resolution": "1080x1920",
+  "fps": "60/1",
+  "total_frames": 900,
+  "deliverable_mp4": "media/clip-cvg-thoi-quen-03.mp4",
+  "stage": "docs/workflows/film-production/examples/cvg-03/stage/yoga-cvg03.html",
+  "music": {
+    "title": "Sunrise Stillness",
+    "generator": "flowmusic-cli (Lyria 4, instrumental WAV)",
+    "bpm_measured_full_track": 121.9088,
+    "bpm_measured_15s_slice_artifact": 129.5801,
+    "bar_length_s": 1.968685,
+    "extracted_window_s": "4.175171 -> 19.175171 (720000 samples @ 48 kHz)",
+    "bar_cuts_s": [0.0, 3.93737, 7.87474, 11.81211]
+  },
+  "voiceover": {
+    "provider": "ElevenLabs (eleven_v4)",
+    "voice_name": "Nhuận Nguyễn",
+    "voice_id": "rHgEo7QBIJi3LUb7TuFF",
+    "takes": [
+      {"id": "s01-hook-q1", "start_s": 0.350, "end_s": 3.01, "line": "Chị có hay cúi gập cổ khi xem điện thoại không?"},
+      {"id": "s02-one-y-q2", "start_s": 4.187, "end_s": 7.54, "line": "Cúi đầu lâu, vùng cổ gáy thường dễ bị căng mỏi."},
+      {"id": "s03-fix-q2", "start_s": 7.750, "end_s": 11.71, "line": "Chị nâng máy ngang mắt, thu nhẹ cằm, thở ra êm."}
+    ]
+  },
+  "audio_master": {
+    "file": "audio-master.wav (reproducible via scripts/mix_master_fixed.py)",
+    "mixer": "docs/workflows/film-production/scripts/mix_master_fixed.py (music-gain 0.42, vo-gain +3.5 dB, vo-ceil -4.5 dBFS; VO bus padded to 15.0s before sidechaincompress; music fade 14.20s..14.98s)",
+    "normalization_type": "linear",
+    "integrated_lufs": -13.5,
+    "true_peak_dbtp_wav": -2.1,
+    "true_peak_dbtp_mp4": -2.0,
+    "samples_48khz": 720000
+  },
+  "visual_sources": {
+    "character_lock": "ChiAn (media/char-ref-yensac.png)",
+    "keyframes": ["media/keyframe-a-hook-v2.jpg (Nano Banana / Nano3)", "media/keyframe-b-fix.jpg (Nano Banana / Nano3)"],
+    "veo_clips": [
+      {"file": "media/clip1-hook.mp4", "model": "veo_3_1_lite (gflow route=direct)", "used_window_s": "0.25 -> 4.25 (96 frames @ 24fps)"},
+      {"file": "media/clip2-fix.mp4", "model": "veo_3_1_lite (gflow route=direct)", "used_window_s": "0.00 -> 2.75 (66 frames @ 24fps, retimed via sub-frame canvas blend before sec-4 head-tilt)"}
+    ],
+    "brand_assets": [
+      "docs/drafts/brand-options-261224/option-1-quat-giay/mark/symbol.svg",
+      "docs/drafts/brand-options-261224/option-1-quat-giay/mark/seal.svg",
+      "docs/drafts/brand-options-261224/option-1-quat-giay/brand.json"
+    ]
+  },
+  "disclosures": [
+    "Nhân vật, ảnh nền, video chuyển động (Imagen Nano3 + Veo 3.1 Lite), giọng đọc (ElevenLabs eleven_v4) và nhạc nền (flowmusic Lyria 4) được tạo bằng công cụ AI cho mục đích dựng mẫu quy trình giáo dục tư thế hằng ngày.",
+    "Số đo 00°–45° trên đồ họa Quạt Giấy là minh họa trực quan biên độ gập cổ tương đối, không thay thế thiết bị đo y khoa hay chẩn đoán lâm sàng.",
+    "FFmpeg tái đóng gói container BT.709 (yuv420p, range=tv) xóa metadata C2PA/AI gốc — phim công khai nguồn AI ngay trên End Card và hồ sơ facts.json."
+  ]
+}

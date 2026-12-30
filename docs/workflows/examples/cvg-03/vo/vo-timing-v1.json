@@ -1,0 +1,8 @@
+{
+  "note": "v3 bar-aligned starts: s03 starts 0.125s pre-roll before bar-4 cut (7.875s) so it finishes cleanly at 11.705s BEFORE bar-6 end-card cut (11.812s)",
+  "starts": {
+    "s01-hook-q1": 0.35,
+    "s02-one-y-q2": 4.187,
+    "s03-fix-q2": 7.75
+  }
+}
