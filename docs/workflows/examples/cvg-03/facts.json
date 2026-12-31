@@ -37,10 +37,10 @@
   },
   "visual_sources": {
     "character_lock": "ChiAn (media/char-ref-yensac.png)",
-    "keyframes": ["media/keyframe-a-hook-v2.jpg (Nano Banana / Nano3)", "media/keyframe-b-fix.jpg (Nano Banana / Nano3)"],
+    "keyframes": ["media/keyframe-a-hook-v2.jpg (Nano Banana / Nano3)", "media/keyframe-b-fix.jpg (Beat 3 repair still: eyes open, phone at eye level, chin lightly tucked)"],
     "veo_clips": [
       {"file": "media/clip1-hook.mp4", "model": "veo_3_1_lite (gflow route=direct)", "used_window_s": "0.25 -> 4.25 (96 frames @ 24fps)"},
-      {"file": "media/clip2-fix.mp4", "model": "veo_3_1_lite (gflow route=direct)", "used_window_s": "0.00 -> 2.75 (66 frames @ 24fps, retimed via sub-frame canvas blend before sec-4 head-tilt)"}
+      {"file": "media/clip2-fix.mp4", "model": "held Beat 3 repair still, 2.75s @ 24fps", "used_window_s": "0.00 -> 2.75 (66 frames @ 24fps, held corrected pose retimed across Beat 3)"}
     ],
     "brand_assets": [
       "docs/drafts/brand-options-261224/option-1-quat-giay/mark/symbol.svg",

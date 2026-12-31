@@ -15,7 +15,7 @@ ffmpeg -y -v error \
   -vf "fps=24,scale=1080:1920:flags=lanczos" \
   -q:v 2 -start_number 0 "$SEQ_DIR/clip1/f%04d.jpg"
 
-echo "Extracting Beat 3 sequence (0.00s .. 2.75s, 24fps -> 66 frames, stops cleanly before head-tilt)..."
+echo "Extracting Beat 3 sequence (0.00s .. 2.75s, 24fps -> 66 frames, eyes open, phone at eye level)..."
 ffmpeg -y -v error \
   -ss 0.00 -t 2.75 -i "$CLIP_DIR/clip2-fix.mp4" \
   -vf "fps=24,scale=1080:1920:flags=lanczos" \
