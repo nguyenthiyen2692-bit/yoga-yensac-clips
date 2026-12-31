@@ -2,7 +2,7 @@
 
 Reference for **yoga-yensac-clips** CVG pipeline (`G0–G10`). Paths are repo-relative unless marked **external**.
 
-**clips `main` SHA:** _updated at commit time — see `git rev-parse HEAD` in this repo._
+**clips `main` SHA:** `1f14bd2` (film workflow script vendoring; parent `a662480`).
 
 | Tier | Layer | In-repo path | External install / user action |
 | --- | --- | --- | --- |
