@@ -2,7 +2,7 @@
 
 Thư mục này chứa toàn bộ mã nguồn sân khấu, assets gốc, file cắt VO, nhạc nền, cấu hình timing và bằng chứng kiểm định để Yến có thể **chạy lại từ nguồn tới file `.mp4` hoàn chỉnh** theo [`../../HUONG-DAN-DUNG-PHIM-TU-SO-0.md`](../../HUONG-DAN-DUNG-PHIM-TU-SO-0.md).
 
-## Thành phẩm đã xuất & đóng dấu kiểm định độc lập
+## Thành phẩm đã xuất
 
 - Video thành phẩm: [`../../../../../media/clip-cvg-thoi-quen-03.mp4`](../../../../../media/clip-cvg-thoi-quen-03.mp4) (`15.000s · 1080×1920 · 60fps · -13.5 LUFS · BT.709`)
 - Bảng 16 khung giải mã từ `.mp4`: [`../../../../../media/clip-cvg-03-storyboard-sheet.png`](../../../../../media/clip-cvg-03-storyboard-sheet.png)

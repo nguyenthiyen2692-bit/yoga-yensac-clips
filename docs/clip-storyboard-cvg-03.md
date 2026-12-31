@@ -1,6 +1,6 @@
 # Storyboard CVG-03 — B1+: Cúi cổ xem điện thoại (`15.0s` · `60fps` · VO + Nhạc Yoga)
 
-> **Trạng thái:** **Đã xuất MP4 mẫu & vượt qua kiểm định độc lập (`PRO Verifier: PASS`)** — chờ Owner duyệt merge PR  
+> **Trạng thái:** Beat 3 picture rebuilt. Owner Checkpoint 3 is still open. Do not treat this note as Owner approval.
 > **Kịch bản:** [`clip-kich-ban-cvg-03.md`](clip-kich-ban-cvg-03.md) (`15.000s` · 4 Beat khớp bar nhạc `121.91 BPM`)  
 > **Video thành phẩm:** [`media/clip-cvg-thoi-quen-03.mp4`](../media/clip-cvg-thoi-quen-03.mp4) (`1080×1920`, `60/1 fps`, Rec.709 `bt709`, `-13.5 LUFS`)  
 > **Mã nguồn & tài liệu tự dựng:** [`docs/workflows/film-production/`](workflows/film-production/HUONG-DAN-DUNG-PHIM-TU-SO-0.md)
@@ -56,9 +56,9 @@
 ## Checklist duyệt & Kiểm chứng kỹ thuật (`maker != verifier`)
 
 - [x] Khóa kịch bản `VO` & tách nhịp bar nhạc (`0 / 3.937 / 7.875 / 11.812s`) — Checkpoint 1 & 2 đã chốt
-- [x] Khóa nhân vật `ChiAn` & sinh clip Veo 3.1 Lite (`gflow`) — trích `0.25..4.25s` & `0.00..2.75s` tránh méo cuối clip
-- [x] Tinh giản chữ Kinetic (`SF Pro Display` / fallback `InterVariable`, zero AI-slop box/pill/emoji) + `design-os audit` (`0 errors / 0 warnings`)
-- [x] `motion-rehearsal --strict` đạt **5/5 suite** (`beat1`, `cut1-to-2`, `beat2`, `beat3`, `beat4`, `0 gaps`, `16.7ms`)
-- [x] `av-gates.sh` đạt **ALL PASS** (`900` frames, `60/1 fps`, Rec.709 `bt709` `yuv420p` `range=tv`, `-13.5 LUFS`, `-2.0 dBTP`, Frame `0` phẳng, Frame `899` đen)
-- [x] Tương phản pixel WCAG thực tế trên `.mp4` giải mã đạt tối thiểu **`7.41:1` (p99)** / `6.76:1` (worst peak) & `PRO Verifier` đạt **`VERDICT: PASS`**
-- [ ] Owner Nguyễn Thị Yến xem bản hoàn chỉnh [`clip-cvg-thoi-quen-03.mp4`](../media/clip-cvg-thoi-quen-03.mp4) và merge PR
+- [x] Beat 1 vẫn dùng clip Veo `0.25..4.25s`. Beat 3 dùng still đã sửa, giữ `0.00..2.75s` rồi retimed trên sân khấu
+- [x] Chữ Kinetic khóa giữ nguyên: `Nâng tầm mắt.` → `Thu nhẹ cằm.` → `Vai thả mềm.`
+- [ ] `motion-rehearsal --strict` chưa chạy lại trên bản sửa Beat 3
+- [x] Bản sửa đo lại: `15.000s`, `900` frames, `60/1 fps`, `yuv420p` `bt709` `tv`, `-13.5 LUFS`, `-2.0 dBTP`, Frame `0` Y=`230`, Frame `899` Y=`16`
+- [x] Beat 3 rebuilt so `7.87–11.81s` holds open eyes, phone at eye level, and a light chin tuck
+- [ ] Owner Nguyễn Thị Yến xem bản hoàn chỉnh [`clip-cvg-thoi-quen-03.mp4`](../media/clip-cvg-thoi-quen-03.mp4) — Checkpoint 3 chưa duyệt
