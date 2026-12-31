@@ -60,6 +60,7 @@ email_allowlist_domains:
   - "users.noreply.github.com"
 
 ignored_dirs:
+  - "node_modules"
   - "rules"
   - "_evidence"
   - "_actions"

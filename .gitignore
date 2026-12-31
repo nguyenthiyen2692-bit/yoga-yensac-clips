@@ -18,6 +18,9 @@ private/
 students/
 ho-so-co-the/
 
+# Local design-os clones (setup-design-os-repos.sh)
+.vendor/
+
 # Python artifacts
 __pycache__/
 *.pyc

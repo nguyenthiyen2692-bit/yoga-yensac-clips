@@ -1,0 +1,8 @@
+{
+  "name": "@yensac/svg-capture",
+  "private": true,
+  "type": "module",
+  "optionalDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

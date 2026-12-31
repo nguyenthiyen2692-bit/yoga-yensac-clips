@@ -49,7 +49,7 @@ Khác với cách ghép ảnh đơn giản hay để AI tự vẽ hộp/nhãn tr
 | Tạo nhân vật đồng nhất, ảnh đầu & clip Veo | `gflow-cli` (`gflow`) |
 | Kiểm tra HTML stage (layout, a11y, taste, axe) | `design-os` CLI (`ease-design`) · `design-os audit <file.html> --json` |
 | Nguồn token màu, logo `Quạt Giấy`, quy tắc `one-red` | `design-os-brand` + `docs/drafts/brand-options-261224/option-1-quat-giay/` |
-| Chạy sân khấu 60fps, spring physics & render 900 frames | `design-os-svg-animation` (`seek-capture.mjs`, `hyperframes-motion-presets.mjs`) |
+| Chạy sân khấu 60fps, spring physics & render 900 frames | Vendored `docs/workflows/vendor/svg-capture/` (`seek-capture.mjs`) + `hyperframes-motion-presets.mjs`; full checkout qua `setup-design-os-repos.sh` |
 | Bắt lỗi nhảy chữ 1 frame, tràn chữ, kiểm audio/pixel | `run-motion-rehearsal.sh --strict`, `av-gates.sh`, `check_contrast.py` (under `docs/workflows/scripts/`) |
 
 ---
@@ -100,52 +100,49 @@ flowmusic auth login
 flowmusic credits
 ```
 
-### 2.4. Cài `design-os` CLI & kernel `ui` (`ease-design`)
+### 2.4. Capture vendored + clone DESIGN:OS repos (pin theo lock)
 
-`design-os` CLI đóng vai trò trọng tài kiểm định cấu trúc DOM, độ tương phản, typography, semantic HTML và accessibility (`axe-core`) trước khi render.
+Clip CVG **không** cần clone cả repo `design-os-svg-animation` (~200MB+) chỉ để xuất 60fps: bundle tối thiểu nằm tại `docs/workflows/vendor/svg-capture/` (xem README trong thư mục đó).
 
 ```sh
-# 1. Cài kernel `ui` toàn cục qua npm
+# Chạy từ thư mục gốc yoga-yensac-clips
+cd docs/workflows/vendor/svg-capture && npm install && cd ../../..
+
+# Khi cần design-os CLI, brand kernel, motion IR đầy đủ — clone theo commit đã khóa:
+bash docs/workflows/scripts/setup-design-os-repos.sh
+# PRODUCTS_DIR="$HOME/Products" bash docs/workflows/scripts/setup-design-os-repos.sh   # tuỳ chọn
+
+# Chỉ cần token Quạt Giấy (symbol/seal/one-red) cho clip: dùng yoga-yensac-brand thay full design-os-brand
+```
+
+Commit pin: [`external-repos.lock.json`](external-repos.lock.json).
+
+### 2.5. Cài `design-os` CLI & kernel `ui` (`ease-design`)
+
+Sau khi `setup-design-os-repos.sh` đã clone `design-os` vào `$PRODUCTS_DIR/design-os` (hoặc `$HOME/Products`):
+
+```sh
 npm install -g ease-design
-
-# 2. Clone & cài đặt trình điều phối Python `design-os`
-mkdir -p "$HOME/Products" && cd "$HOME/Products"
-git clone https://github.com/jangtrinh/design-os.git ease-design
-cd ease-design/design-os
+cd "${PRODUCTS_DIR:-$HOME/.vendor}/design-os/design-os"
 uv tool install -e .
-
-# 3. Kiểm tra toàn bộ đường ống đã thông chưa
 design-os doctor
 ```
 
-### 2.5. Cài `design-os-svg-animation` (Motion Engine 60fps & Headless Export)
+### 2.6. Motion engine đầy đủ & `design-os-brand` (tuỳ chọn)
 
 ```sh
-cd "$HOME/Products"
-git clone https://github.com/jangtrinh/design-os-svg-animation.git
-cd design-os-svg-animation
+# Full motion checkout (skills, promo, Anti-Flop gates) — chỉ khi cần vượt CVG export tối thiểu
+cd "${PRODUCTS_DIR:-$HOME/.vendor}/design-os-svg-animation"
 npm install
-
-# Tự kiểm tra engine sẵn sàng
 npm test
-npm run guard
-```
 
-> **Cổng dev mặc định:** Các script `local-server-config.mjs` và `audit:hotspots` dùng cổng **`127.0.0.1:4323`**.
-
-### 2.6. Cài `design-os-brand` (Quản trị token in & số · Option 01 Quạt Giấy)
-
-```sh
-cd "$HOME/Products"
-git clone https://github.com/jangtrinh/design-os-brand.git
-git clone https://github.com/jangtrinh/design-os-origami.git
-cd design-os-brand
-python3 -m venv .venv
-source .venv/bin/activate
+# Full brand kernel in/ảo — hoặc yoga-yensac-brand cho clip Quạt Giấy
+cd "${PRODUCTS_DIR:-$HOME/.vendor}/design-os-brand"
+python3 -m venv .venv && source .venv/bin/activate
 pip install -e .
-pip install -e ../design-os-origami
-design-os-brand --help
 ```
+
+> **Cổng dev mặc định:** `local-server-config.mjs` (vendored) dùng cổng **`127.0.0.1:4323`**.
 
 *(Chi tiết trọn bộ 15 bước in ấn/brand xem thêm tại [`docs/drafts/brand-options-261224/HUONG-DAN-TU-DAU-DEN-CUOI.md`](../../drafts/brand-options-261224/HUONG-DAN-TU-DAU-DEN-CUOI.md)).*
 
@@ -168,7 +165,7 @@ vi-font-coverage --help
 
 Nếu Yến chạy quy trình bằng AI agent (**Antigravity / Claude Code**), phân bố đúng nguồn của 2 kho skill như sau:
 - **`es-designer`** nằm tại `design-os-skills` (`https://github.com/jangtrinh/design-os-skills.git`).
-- **`es-product-film`**, **`es-motion-rehearsal`** và **`product-designer`** nằm trong bộ `jang-skills` nội bộ (`https://github.com/jangtrinh/jang-skills.git` — thư mục `skills/es-product-film`, `skills/es-motion-rehearsal`, `opc/skills/product-designer`, cài qua trình đồng bộ về `~/.gemini/config/skills/` và `~/.agents/skills/`).
+- **`es-product-film`** và **`product-designer`** vẫn có thể đồng bộ từ `jang-skills` nội bộ. **`motion-rehearsal`** mặc định dùng [`scripts/motion-rehearsal.mjs`](scripts/motion-rehearsal.mjs) trong repo này; wrapper [`run-motion-rehearsal.sh`](scripts/run-motion-rehearsal.sh) chỉ fallback lên `jang-skills` khi file in-repo thiếu.
 
 ```sh
 cd "$HOME/Products"

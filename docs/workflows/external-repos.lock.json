@@ -1,0 +1,35 @@
+{
+  "repos": [
+    {
+      "name": "design-os",
+      "url": "https://github.com/jangtrinh/design-os.git",
+      "commit": "9af0cb14e965b0100d65a9a38474c8b7be9f5585",
+      "purpose": "design-os CLI (ease-design doctor, HTML audit gates G8)"
+    },
+    {
+      "name": "design-os-brand",
+      "url": "https://github.com/jangtrinh/design-os-brand.git",
+      "commit": "bfb590b2dd59d7a292e0b4e0b3a564493bcd34da",
+      "purpose": "Full print/digital brand token kernel and design-os-brand CLI"
+    },
+    {
+      "name": "design-os-svg-animation",
+      "url": "https://github.com/jangtrinh/design-os-svg-animation.git",
+      "commit": "94133c4161cd68d96d9d7f3a685b3c4f46995788",
+      "purpose": "Motion IR, promo players, Anti-Flop gates; optional full checkout when not using vendored seek-capture"
+    },
+    {
+      "name": "design-os-vietnamese",
+      "url": "https://github.com/jangtrinh/design-os-vietnamese.git",
+      "commit": "95b04f7aa7cbb73ab05ca62dce2b9636ea7b7251",
+      "purpose": "vi-validate-copy, vi-font-coverage (OPC copy gate)"
+    }
+  ],
+  "alternatives": [
+    {
+      "name": "yoga-yensac-brand",
+      "url": "https://github.com/nguyenthiyen2692-bit/yoga-yensac-brand.git",
+      "purpose": "Yến Sắc brand tokens (Quạt Giấy symbol/seal, one-red) when full design-os-brand is not needed"
+    }
+  ]
+}

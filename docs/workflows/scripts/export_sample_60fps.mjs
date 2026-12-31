@@ -1,6 +1,5 @@
 import http from 'node:http';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -8,7 +7,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const WORKFLOW_DIR = path.resolve(__dirname, '..');
 const EXAMPLE_DIR = path.join(WORKFLOW_DIR, 'examples', 'cvg-03');
-const ANIM_REPO = process.env.DESIGN_OS_SVG_ANIMATION || path.join(os.homedir(), 'Products', 'design-os-svg-animation');
+const VENDOR_CAPTURE = path.join(WORKFLOW_DIR, 'vendor', 'svg-capture');
+const ANIM_REPO = process.env.DESIGN_OS_SVG_ANIMATION || VENDOR_CAPTURE;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',

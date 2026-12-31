@@ -1,8 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-SKILLS_ROOT="${JANG_SKILLS:-${GEMINI_SKILLS:-$HOME/.gemini/config/skills}}"
-SCRIPT="$SKILLS_ROOT/es-motion-rehearsal/scripts/motion-rehearsal.mjs"
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SCRIPT="$ROOT/motion-rehearsal.mjs"
+if [[ ! -f "$SCRIPT" ]]; then
+  SKILLS_ROOT="${JANG_SKILLS:-${GEMINI_SKILLS:-$HOME/.gemini/config/skills}}"
+  SCRIPT="$SKILLS_ROOT/es-motion-rehearsal/scripts/motion-rehearsal.mjs"
+fi
 
 if [[ ! -f "$SCRIPT" ]]; then
   cat >&2 <<EOF

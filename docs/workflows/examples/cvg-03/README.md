@@ -11,7 +11,7 @@ Thư mục này chứa toàn bộ mã nguồn sân khấu, assets gốc, file c�
 
 ## Tái lập nhanh bản `clip-cvg-thoi-quen-03.mp4` trên máy
 
-Yêu cầu đã cài `ffmpeg`, `ffprobe`, `uv`, `node` (≥ 20), Google Chrome và repo `~/Products/design-os-svg-animation` (đã chạy `npm install`).
+Yêu cầu đã cài `ffmpeg`, `ffprobe`, `uv`, `node` (≥ 20), Google Chrome, và `cd docs/workflows/vendor/svg-capture && npm install` (puppeteer-core cho export/motion-rehearsal).
 
 ```sh
 # Chạy từ thư mục gốc repo yoga-yensac-clips
