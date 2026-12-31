@@ -13,11 +13,11 @@
 
 ---
 
-## 2. Ba repo (SHAs tham chiếu 30/12/2025)
+## 2. Ba repo (SHAs tham chiếu 31/12/2026)
 
 | Repo | URL | `main` | Vai trò trong Project Clip |
 | --- | --- | --- | --- |
-| **yoga-yensac-clips** | https://github.com/nguyenthiyen2692-bit/yoga-yensac-clips | `214f57d` | **Environment mặc định** — workflow, `examples/cvg-03`, kịch bản, `media/` |
+| **yoga-yensac-clips** | https://github.com/nguyenthiyen2692-bit/yoga-yensac-clips | `05c889a` | **Environment mặc định** — workflow, `examples/cvg-03`, kịch bản, `media/` |
 | **yoga-yensac-brand** | https://github.com/nguyenthiyen2692-bit/yoga-yensac-brand | `c127034` | Token Quạt Giấy, `symbol.svg`, `brand.json` |
 | **yoga-mantra** | https://github.com/nguyenthiyen2692-bit/yoga-mantra | `b93640c` | OPC, Knowledge Pack — tham chiếu lint giọng, **không** sửa trừ khi task OPC |
 
@@ -31,6 +31,11 @@ Chi tiết: [`REPO-LAYOUT.md`](REPO-LAYOUT.md) · bản đầy đủ trên mantr
 2. **Request access** thêm: `yoga-yensac-brand` (đồ họa), tuỳ chọn `yoga-mantra` (đọc `IDENTITY.md`, `lint-copy`)
 3. Đọc trước khi clip mới:  
    `docs/workflows/HUONG-DAN-DUNG-PHIM-TU-SO-0.md`
+
+### Tools (G0–G1)
+
+- Lọc ngôn VO tiếng Việt (trong repo, không cần `jang-skills`):  
+  `python3 docs/workflows/scripts/vo-vietnamese-gate.py --file docs/workflows/examples/cvg-03/vo/script.md`
 
 ---
 

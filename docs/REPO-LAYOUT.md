@@ -2,11 +2,11 @@
 
 Project Library mirrors **`yoga-mantra`** (core). Brand assets và clip production live on dedicated repos — xem SHA dưới khi cần đối chiếu.
 
-| Repo | URL | `main` SHA (2025-12-30) | Nội dung chính |
+| Repo | URL | `main` SHA (2026-12-31) | Nội dung chính |
 | --- | --- | --- | --- |
 | **yoga-mantra** | https://github.com/nguyenthiyen2692-bit/yoga-mantra | `b93640c` | Hiến chương OPC, `docs/` vận hành, 3 Knowledge Packs `UKMC.v2`, linter |
 | **yoga-yensac-brand** | https://github.com/nguyenthiyen2692-bit/yoga-yensac-brand | `c127034` | Brand *Quạt Giấy*, token/logo, playbook, `.agents/brand-context.md` đầy đủ |
-| **yoga-yensac-clips** | https://github.com/nguyenthiyen2692-bit/yoga-yensac-clips | `214f57d` | Film workflow, kịch bản/storyboard CVG, `media/` clip |
+| **yoga-yensac-clips** | https://github.com/nguyenthiyen2692-bit/yoga-yensac-clips | `05c889a` | Film workflow, kịch bản/storyboard CVG, `media/` clip; gate VO: `docs/workflows/scripts/vo-vietnamese-gate.py` |
 
 ## Trong Library (store) vs trên Git
 

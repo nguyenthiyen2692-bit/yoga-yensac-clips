@@ -20,6 +20,10 @@ scripts/lint-copy.py              # Lint copy cục bộ (tuỳ chọn)
 rules/banned-terms.yaml
 ```
 
+## Workflow (G0–G1)
+
+Hướng dẫn: `docs/workflows/HUONG-DAN-DUNG-PHIM-TU-SO-0.md` — gate VO: `python3 docs/workflows/scripts/vo-vietnamese-gate.py --file docs/workflows/examples/cvg-03/vo/script.md`
+
 ## Lint copy (tuỳ chọn)
 
 ```bash
