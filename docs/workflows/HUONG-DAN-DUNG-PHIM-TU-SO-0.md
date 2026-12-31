@@ -177,7 +177,7 @@ git clone https://github.com/jangtrinh/design-os-skills.git
 git clone https://github.com/jangtrinh/jang-skills.git
 ```
 
-Các script kiểm gate riêng cho mẫu CVG-03 (`mix_master_fixed.py`, `extract_clip_sequences.sh`, `export_sample_60fps.mjs`, `check_contrast.py`) và file mẫu `bounds.json` đã được đóng gói sẵn ngay trong [`scripts/`](scripts/) và [`examples/cvg-03/evidence/bounds.json`](examples/cvg-03/evidence/bounds.json) để Yến dùng ngay kể cả khi chưa cài full `jang-skills`.
+Các script kiểm gate riêng cho mẫu CVG-03 (`mix_master_fixed.py`, `vo-vietnamese-gate.py`, `extract_clip_sequences.sh`, `export_sample_60fps.mjs`, `check_contrast.py`) và file mẫu `bounds.json` đã được đóng gói sẵn ngay trong [`scripts/`](scripts/) và [`examples/cvg-03/evidence/bounds.json`](examples/cvg-03/evidence/bounds.json) để Yến dùng ngay kể cả khi chưa cài full `jang-skills`.
 
 ---
 
@@ -191,9 +191,9 @@ Các script kiểm gate riêng cho mẫu CVG-03 (`mix_master_fixed.py`, `extract
 4. Chạy bộ gate ngôn ngữ trước khi chạm TTS:
    ```sh
    python3 scripts/lint-copy.py .
-   # Nếu có đường dẫn tới es-product-film/scripts:
-   python3 "$HOME/.gemini/config/skills/es-product-film/scripts/vo-vietnamese-gate.py" --file path/to/script.md
+   python3 docs/workflows/scripts/vo-vietnamese-gate.py --file docs/workflows/examples/cvg-03/vo/script.md
    ```
+   > Tuỳ chọn (khi đã đồng bộ `jang-skills` vào `~/.gemini/config/skills/`): có thể dùng bản upstream `es-product-film/scripts/vo-vietnamese-gate.py` thay cho bản trong repo.
 5. **[DỪNG CHỜ DUYỆT — Checkpoint 1]:** Owner duyệt chữ on-screen + kịch bản lời đọc trước khi thu giọng.
 
 ### Bước 2 (`G2`) — Nhạc Nền Yoga, Lưới Bar Grid & Audio Master (`Cổng duyệt 2`)
