@@ -44,13 +44,13 @@ Khác với cách ghép ảnh đơn giản hay để AI tự vẽ hộp/nhãn tr
 | Khi nào dùng gì? | Công cụ chính |
 |---|---|
 | Rà kịch bản, loại văn phong gượng / chẩn đoán | `yoga-mantra/scripts/lint-copy.py` + `design-os-vietnamese` (`vi-validate-copy`) |
-| Sinh nhạc nền Yoga êm dịu & lấy lưới nhịp | `flowmusic-cli` (`flowmusic`) + `music-grid.py` |
-| Sinh giọng đọc Miền Nam tự nhiên không kịch | `tts-elevenlabs.sh` (`eleven_v4`) + `mix_master_fixed.py` |
+| Sinh nhạc nền Yoga êm dịu & lấy lưới nhịp | `flowmusic-cli` (`flowmusic`) + `docs/workflows/scripts/music-grid.py` |
+| Sinh giọng đọc Miền Nam tự nhiên không kịch | `docs/workflows/scripts/tts-elevenlabs.sh` (`eleven_v4`) + `mix_master_fixed.py` |
 | Tạo nhân vật đồng nhất, ảnh đầu & clip Veo | `gflow-cli` (`gflow`) |
 | Kiểm tra HTML stage (layout, a11y, taste, axe) | `design-os` CLI (`ease-design`) · `design-os audit <file.html> --json` |
 | Nguồn token màu, logo `Quạt Giấy`, quy tắc `one-red` | `design-os-brand` + `docs/drafts/brand-options-261224/option-1-quat-giay/` |
 | Chạy sân khấu 60fps, spring physics & render 900 frames | `design-os-svg-animation` (`seek-capture.mjs`, `hyperframes-motion-presets.mjs`) |
-| Bắt lỗi nhảy chữ 1 frame, tràn chữ, kiểm audio/pixel | `es:motion-rehearsal --strict`, `av-gates.sh`, `check_contrast.py` |
+| Bắt lỗi nhảy chữ 1 frame, tràn chữ, kiểm audio/pixel | `run-motion-rehearsal.sh --strict`, `av-gates.sh`, `check_contrast.py` (under `docs/workflows/scripts/`) |
 
 ---
 
@@ -177,7 +177,7 @@ git clone https://github.com/jangtrinh/design-os-skills.git
 git clone https://github.com/jangtrinh/jang-skills.git
 ```
 
-Các script kiểm gate riêng cho mẫu CVG-03 (`mix_master_fixed.py`, `vo-vietnamese-gate.py`, `extract_clip_sequences.sh`, `export_sample_60fps.mjs`, `check_contrast.py`) và file mẫu `bounds.json` đã được đóng gói sẵn ngay trong [`scripts/`](scripts/) và [`examples/cvg-03/evidence/bounds.json`](examples/cvg-03/evidence/bounds.json) để Yến dùng ngay kể cả khi chưa cài full `jang-skills`.
+Các script cho mẫu CVG-03 (`mix_master_fixed.py`, `vo-vietnamese-gate.py`, `music-grid.py`, `tts-elevenlabs.sh`, `vo-trim.sh`, `vo-fit-check.py`, `av-gates.sh`, `run-motion-rehearsal.sh`, `extract_clip_sequences.sh`, `export_sample_60fps.mjs`, `check_contrast.py`) nằm trong [`scripts/`](scripts/). Bảng tier & công cụ ngoài repo: [`film-tool-inventory.md`](film-tool-inventory.md). File mẫu `bounds.json`: [`examples/cvg-03/evidence/bounds.json`](examples/cvg-03/evidence/bounds.json).
 
 ---
 
@@ -201,15 +201,15 @@ Các script kiểm gate riêng cho mẫu CVG-03 (`mix_master_fixed.py`, `vo-viet
 1. Tạo nhạc không lời êm dịu (`flowmusic generate`) và tải bản `.wav` / `.mp3`, sau đó giải mã bằng **`ffmpeg`** sang `48 kHz stereo WAV` (không dùng `afconvert` vì lệch ~`12 ms`).
 2. Đo BPM & lưới bar để chốt trước thời điểm cắt cảnh (`cuts.json`):
    ```sh
-   bash "$HOME/.gemini/config/skills/es-product-film/scripts/py.sh" \
-     "$HOME/.gemini/config/skills/es-product-film/scripts/music-grid.py" audio/music-full-48k.wav --out audio/grid-full.json --fps 60
+   bash docs/workflows/scripts/py.sh docs/workflows/scripts/music-grid.py \
+     audio/music-full-48k.wav --out audio/grid-full.json --fps 60
    ```
    > **Mẹo thực tế:** Đo `music-grid.py` trên bản track đầy đủ (`>= 30s`) trước khi cắt lát `15s` — cắt lát ngắn `15s` trước dễ bị lệch nhịp ước lượng (`129.58 BPM` giả so với `121.91 BPM` gốc).
 3. Thu Voice Over bằng ElevenLabs (`eleven_v4`, ổn định cảm xúc vừa phải `stab 0.75`, `sim 0.85`, `style 0.15`, **không** viết HOA để nhấn âm, **không** dùng thẻ tag cảm xúc).
-4. Cắt khoảng lặng hai đầu (`vo-trim.sh`), đặt mốc bắt đầu sớm nhẹ hoặc khớp từng ô bar nhạc (`vo-timing.json`), chạy `vo-fit-check.py --words` kiểm xem âm cuối kết thúc gọn **trước** điểm cắt Beat 4 ít nhất `100 ms`.
+4. Cắt khoảng lặng hai đầu (`docs/workflows/scripts/vo-trim.sh`), đặt mốc bắt đầu sớm nhẹ hoặc khớp từng ô bar nhạc (`vo-timing.json`), chạy `docs/workflows/scripts/vo-fit-check.py --words` kiểm xem âm cuối kết thúc gọn **trước** điểm cắt Beat 4 ít nhất `100 ms`.
 5. Mix tuyến tính bằng [`scripts/mix_master_fixed.py`](scripts/mix_master_fixed.py):
    ```sh
-   uv run --with numpy python3 docs/workflows/film-production/scripts/mix_master_fixed.py \
+   uv run --with numpy python3 docs/workflows/scripts/mix_master_fixed.py \
      --music audio/music-15s-master.wav \
      --timing vo/vo-timing-v1.json \
      --takes vo/takes \
@@ -252,22 +252,22 @@ Các script kiểm gate riêng cho mẫu CVG-03 (`mix_master_fixed.py`, `vo-viet
 design-os audit path/to/stage.html --json
 
 # 2. Kiểm motion từng frame bằng headless Playwright (--strict: 0 findings, 0 gaps)
-node "$HOME/.gemini/config/skills/es-motion-rehearsal/scripts/motion-rehearsal.mjs" \
-  "http://127.0.0.1:4323/yoga-cvg03/yoga-cvg03.html?t=0.10&autoplay=true" \
+bash docs/workflows/scripts/run-motion-rehearsal.sh \
+  "http://127.0.0.1:4323/stage/yoga-cvg03.html?t=0.10&autoplay=true" \
   --select "#video-stage" --out /tmp/mr-beat1 --ms 3600 --every 300 --settle 100 --width 1080 --height 1920 --strict
 
 # 3. Xuất 900 khung hình 60/1 fps chuẩn Rec.709 (yuv420p, range=tv) + ghép audio-master
-node docs/workflows/film-production/scripts/export_sample_60fps.mjs \
+node docs/workflows/scripts/export_sample_60fps.mjs \
   out/clip-final.mp4 out/audio-master.wav
 
 # 4. Kiểm gate container, FPS, loudness, frame đầu phẳng & frame cuối đen
-bash "$HOME/.gemini/config/skills/es-product-film/scripts/av-gates.sh" \
+bash docs/workflows/scripts/av-gates.sh \
   out/clip-final.mp4 --duration 15.0 --fps 60 --lufs -14 --lufs-tol 0.5 --tp -1.5 --size 1080x1920
 
 # 5. Đo độ tương phản WCAG thực tế trực tiếp trên từng pixel ảnh giải mã từ .mp4 (bắt buộc >= 4.5:1)
 # Yêu cầu có file bounds.json (mẫu sẵn ở examples/cvg-03/evidence/bounds.json) trong thư mục ảnh hoặc truyền ở tham số 2
-bash "$HOME/.gemini/config/skills/es-product-film/scripts/py.sh" \
-  docs/workflows/film-production/scripts/check_contrast.py path/to/decoded-stills-dir examples/cvg-03/evidence/bounds.json
+bash docs/workflows/scripts/py.sh \
+  docs/workflows/scripts/check_contrast.py path/to/decoded-stills-dir examples/cvg-03/evidence/bounds.json
 ```
 
 > **Kỷ luật bắt buộc (`maker != verifier`):** Sau khi tự kiểm, luôn giao toàn bộ `.mp4` + khung giải mã cho agent dùng model **`PRO`** đọc/xem độc lập trước khi trình **[DỪNG CHỜ DUYỆT — Checkpoint 3]** cho Owner duyệt. Không tự tuyên bố đạt nếu bất kỳ gate nào vẫn đỏ.

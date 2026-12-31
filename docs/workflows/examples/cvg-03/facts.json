@@ -28,7 +28,7 @@
   },
   "audio_master": {
     "file": "audio-master.wav (reproducible via scripts/mix_master_fixed.py)",
-    "mixer": "docs/workflows/film-production/scripts/mix_master_fixed.py (music-gain 0.42, vo-gain +3.5 dB, vo-ceil -4.5 dBFS; VO bus padded to 15.0s before sidechaincompress; music fade 14.20s..14.98s)",
+    "mixer": "docs/workflows/scripts/mix_master_fixed.py (music-gain 0.42, vo-gain +3.5 dB, vo-ceil -4.5 dBFS; VO bus padded to 15.0s before sidechaincompress; music fade 14.20s..14.98s)",
     "normalization_type": "linear",
     "integrated_lufs": -13.5,
     "true_peak_dbtp_wav": -2.1,

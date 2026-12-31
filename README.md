@@ -12,7 +12,7 @@ Kịch bản clip, storyboard, workflow dựng phim từ số 0, ví dụ `cvg-0
 ## Cây thư mục chính
 
 ```text
-docs/workflows/film-production/   # HUONG-DAN, scripts, examples/cvg-03
+docs/workflows/                   # HUONG-DAN, film-tool-inventory, scripts/, examples/cvg-03
 docs/clip-*.md                    # Kịch bản & storyboard CVG / series thói quen
 docs/owner-media-inventory.md
 media/                            # MP4/PNG clip & stills
@@ -22,7 +22,7 @@ rules/banned-terms.yaml
 
 ## Workflow (G0–G1)
 
-Hướng dẫn: `docs/workflows/HUONG-DAN-DUNG-PHIM-TU-SO-0.md` — gate VO: `python3 docs/workflows/scripts/vo-vietnamese-gate.py --file docs/workflows/examples/cvg-03/vo/script.md`
+Hướng dẫn: `docs/workflows/HUONG-DAN-DUNG-PHIM-TU-SO-0.md` — inventory: `docs/workflows/film-tool-inventory.md` — gate VO: `python3 docs/workflows/scripts/vo-vietnamese-gate.py --file docs/workflows/examples/cvg-03/vo/script.md`
 
 ## Lint copy (tuỳ chọn)
 

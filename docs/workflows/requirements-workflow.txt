@@ -1,0 +1,3 @@
+# Python deps for docs/workflows/scripts (install: pip install -r docs/workflows/requirements-workflow.txt)
+numpy>=1.26
+Pillow>=10.0

@@ -14,7 +14,7 @@ Thư mục này chứa toàn bộ mã nguồn sân khấu, assets gốc, file c�
 Yêu cầu đã cài `ffmpeg`, `ffprobe`, `uv`, `node` (≥ 20), Google Chrome và repo `~/Products/design-os-svg-animation` (đã chạy `npm install`).
 
 ```sh
-cd docs/workflows/film-production
+cd docs/workflows/examples/cvg-03
 
 # 1. Giải nén chuỗi frame 1080x1920 từ 2 clip Veo nguồn vào stage/media/seq/
 bash scripts/extract_clip_sequences.sh
