@@ -21,6 +21,10 @@ ho-so-co-the/
 # Local design-os clones (setup-design-os-repos.sh)
 .vendor/
 
+# npm install output (docs/workflows/vendor/svg-capture)
+docs/workflows/vendor/svg-capture/node_modules/
+docs/workflows/vendor/svg-capture/package-lock.json
+
 # Python artifacts
 __pycache__/
 *.pyc

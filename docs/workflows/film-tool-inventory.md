@@ -2,7 +2,7 @@
 
 Reference for **yoga-yensac-clips** CVG pipeline (`G0–G10`). Paths are repo-relative unless marked **external**.
 
-**clips `main` SHA:** `2b0609e` (vendored svg-capture + motion-rehearsal).
+**clips `main` SHA:** `0aa139c` (vendored svg-capture + motion-rehearsal).
 
 | Tier | Layer | In-repo path | External install / user action |
 | --- | --- | --- | --- |
