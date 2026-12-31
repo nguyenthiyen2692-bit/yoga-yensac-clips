@@ -14,21 +14,24 @@ Thư mục này chứa toàn bộ mã nguồn sân khấu, assets gốc, file c�
 Yêu cầu đã cài `ffmpeg`, `ffprobe`, `uv`, `node` (≥ 20), Google Chrome và repo `~/Products/design-os-svg-animation` (đã chạy `npm install`).
 
 ```sh
-cd docs/workflows/examples/cvg-03
+# Chạy từ thư mục gốc repo yoga-yensac-clips
+ROOT=docs/workflows
+EX=docs/workflows/examples/cvg-03
 
 # 1. Giải nén chuỗi frame 1080x1920 từ 2 clip Veo nguồn vào stage/media/seq/
-bash scripts/extract_clip_sequences.sh
+bash "$ROOT/scripts/extract_clip_sequences.sh"
 
 # 2. Trộn audio master tuyến tính (-14 +- 0.5 LUFS, giữ đuôi nhạc Beat 4 đến 15.0s)
-uv run --with numpy python3 scripts/mix_master_fixed.py \
-  --music examples/cvg-03/audio/music-15s-master.wav \
-  --timing examples/cvg-03/vo/vo-timing-v1.json \
-  --takes examples/cvg-03/vo/takes \
-  --out examples/cvg-03/out/audio-master.wav \
+uv run --with numpy python3 "$ROOT/scripts/mix_master_fixed.py" \
+  --music "$EX/audio/music-15s-master.wav" \
+  --timing "$EX/vo/vo-timing-v1.json" \
+  --takes "$EX/vo/takes" \
+  --out "$EX/out/audio-master.wav" \
   --duration 15.0 --music-gain 0.42 --vo-gain-db 3.5 --vo-ceil-db -4.5
 
 # 3. Render 900 khung hình 60fps Rec.709 (tv) + ghép audio-master
-node scripts/export_sample_60fps.mjs \
-  examples/cvg-03/out/clip-cvg-thoi-quen-03.mp4 \
-  examples/cvg-03/out/audio-master.wav
+node "$ROOT/scripts/export_sample_60fps.mjs" \
+  "$EX/out/clip-cvg-thoi-quen-03.mp4" \
+  "$EX/out/audio-master.wav" \
+  "$EX"
 ```

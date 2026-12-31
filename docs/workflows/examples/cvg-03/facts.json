@@ -6,7 +6,7 @@
   "fps": "60/1",
   "total_frames": 900,
   "deliverable_mp4": "media/clip-cvg-thoi-quen-03.mp4",
-  "stage": "docs/workflows/film-production/examples/cvg-03/stage/yoga-cvg03.html",
+  "stage": "docs/workflows/examples/cvg-03/stage/yoga-cvg03.html",
   "music": {
     "title": "Sunrise Stillness",
     "generator": "flowmusic-cli (Lyria 4, instrumental WAV)",
